@@ -86,7 +86,11 @@ export class HttpClient {
       throw new Error("HttpClient needs an API key or an authorize function");
     }
 
-    const headers: Record<string, string> = { Authorization: authorization };
+    const headers: Record<string, string> = {};
+
+    if (authorization) {
+      headers.Authorization = authorization;
+    }
 
     if (this.userAgent) {
       headers["User-Agent"] = this.userAgent;

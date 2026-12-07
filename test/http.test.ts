@@ -26,6 +26,14 @@ describe("HttpClient", () => {
     expect(headersOf(fetchFn)).toMatchObject({ Authorization: "Bearer token-1", "Content-Type": "application/json" });
   });
 
+  it("should send no Authorization header when authorize returns an empty value", async () => {
+    const fetchFn = answer("{}");
+
+    await new HttpClient(baseUrl, undefined, fetchFn, async () => "").request({ method: "POST", path: "/workspaces/w-1/challenges", body: { purpose: "x" } });
+
+    expect(headersOf(fetchFn)).not.toHaveProperty("Authorization");
+  });
+
   it("should fail without an API key or an authorize function", async () => {
     await expect(new HttpClient(baseUrl, undefined, answer("{}")).request({ method: "GET", path: "/workspaces/w-1" })).rejects.toThrow(
       "HttpClient needs an API key or an authorize function",

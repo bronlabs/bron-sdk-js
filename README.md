@@ -93,7 +93,7 @@ The SDK supports the following configuration options:
 
 The SDK automatically handles JWT generation for API requests. You only need to provide your private JWK as the API key.
 
-When the caller holds its credential elsewhere, pass `authorize` instead. It receives the request's method, path with query and serialized body, and its result is sent as the `Authorization` header. The API-key signer, which needs Node.js, loads only for `apiKey` clients, and in a browser page or worker the SDK sends no `User-Agent` header.
+When the caller holds its credential elsewhere, pass `authorize` instead. It receives the request's method, path with query and serialized body, and its result is sent as the `Authorization` header; an empty result sends none, for routes that take no credential. The API-key signer, which needs Node.js, loads only for `apiKey` clients, and in a browser page or worker the SDK sends no `User-Agent` header.
 
 ```typescript
 const client = new BronClient({
