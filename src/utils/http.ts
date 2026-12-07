@@ -1,4 +1,3 @@
-import { generateBronJwt, parseJwkEcPrivateKey } from "./auth.js";
 import { SDK_VERSION } from "./version.js";
 
 export interface HttpRequestOptions {
@@ -6,22 +5,52 @@ export interface HttpRequestOptions {
   path: string;
   body?: any;
   query?: object;
+  signal?: AbortSignal;
 }
+
+export interface AuthorizeRequest {
+  method: string;
+  path: string;
+  body: string;
+}
+
+export type AuthorizeFunction = (request: AuthorizeRequest) => Promise<string>;
 
 export type FetchFunction = (url: string, init?: RequestInit) => Promise<Response>;
 
+export class BronApiError extends Error {
+  readonly status: number;
+  readonly code?: string;
+
+  constructor(status: number, body: string) {
+    super(`HTTP ${status}: ${body}`);
+    this.name = "BronApiError";
+    this.status = status;
+
+    try {
+      const parsed = JSON.parse(body);
+      this.code = typeof parsed?.error === "string" ? parsed.error : undefined;
+    } catch {
+      this.code = undefined;
+    }
+  }
+}
+
 export class HttpClient {
-  private readonly userAgent: string;
+  private readonly userAgent?: string;
 
   constructor(
     private baseUrl: string,
-    private apiKeyJwk: string,
+    private apiKeyJwk?: string,
     private readonly fetchFn?: FetchFunction,
+    private readonly authorize?: AuthorizeFunction,
   ) {
-    this.userAgent = `Bron SDK JS/${SDK_VERSION}`;
+    if (!("document" in globalThis) && !("WorkerGlobalScope" in globalThis)) {
+      this.userAgent = `Bron SDK JS/${SDK_VERSION}`;
+    }
   }
 
-  async request<T>({ method, path, body, query }: HttpRequestOptions): Promise<T> {
+  async request<T>({ method, path, body, query, signal }: HttpRequestOptions): Promise<T> {
     let fullPath = path;
 
     if (query && Object.keys(query).length) {
@@ -44,35 +73,42 @@ export class HttpClient {
     }
 
     const url = `${this.baseUrl}${fullPath}`;
+    const payload = body ? jsonStringify(body) : undefined;
 
-    const { privateKey, kid } = parseJwkEcPrivateKey(this.apiKeyJwk);
+    let authorization: string;
+    if (this.authorize) {
+      authorization = await this.authorize({ method, path: fullPath, body: payload ?? "" });
+    } else if (this.apiKeyJwk) {
+      const { generateBronJwt, parseJwkEcPrivateKey } = await import("./auth.js");
+      const { privateKey, kid } = parseJwkEcPrivateKey(this.apiKeyJwk);
+      authorization = `ApiKey ${generateBronJwt({ method, path: fullPath, kid, privateKey, body: payload ?? "" })}`;
+    } else {
+      throw new Error("HttpClient needs an API key or an authorize function");
+    }
 
-    const jwt = generateBronJwt({
-      method,
-      path: fullPath,
-      kid,
-      privateKey,
-      body: body ? jsonStringify(body) : "",
-    });
+    const headers: Record<string, string> = { Authorization: authorization };
 
-    const headers: Record<string, string> = {
-      Authorization: `ApiKey ${jwt}`,
-      "User-Agent": this.userAgent,
-    };
+    if (this.userAgent) {
+      headers["User-Agent"] = this.userAgent;
+    }
 
-    if (body) {
+    if (payload) {
       headers["Content-Type"] = "application/json";
     }
 
     const res = await (this.fetchFn ?? fetch)(url, {
       method,
       headers,
-      body: body ? jsonStringify(body) : undefined,
+      body: payload,
+      signal,
     });
 
     if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(`HTTP ${res.status}: ${errText}`);
+      throw new BronApiError(res.status, await res.text());
+    }
+
+    if (res.status === 204) {
+      return undefined as T;
     }
 
     return res.json();
