@@ -64,6 +64,13 @@ describe("HttpClient", () => {
     await expect(http.request({ method: "PUT", path: "/workspaces/w-1", body: { name: "w" } })).resolves.toBeUndefined();
   });
 
+  it("should resolve a success with an empty body to undefined", async () => {
+    const fetchFn = vi.fn<FetchFunction>().mockResolvedValue(new Response("", { status: 200, headers: { "Content-Length": "0" } }));
+    const http = new HttpClient(baseUrl, undefined, fetchFn, async () => "Bearer token-1");
+
+    await expect(http.request({ method: "POST", path: "/workspaces/w-1/controllers-set-sessions/s-1/cancel-creation", body: {} })).resolves.toBeUndefined();
+  });
+
   it("should forward the abort signal to fetch", async () => {
     const fetchFn = answer("{}");
     const controller = new AbortController();
