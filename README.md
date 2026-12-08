@@ -83,24 +83,41 @@ if (accounts.length > 0) {
 
 The SDK supports the following configuration options:
 
-- `apiKey`: Your private JWK (required)
+- `apiKey`: Your private JWK (required unless `authorize` is set)
+- `authorize`: A function that returns the whole `Authorization` header value for a request, used instead of `apiKey`
 - `workspaceId`: Your workspace ID (required)
 - `baseUrl`: API base URL (defaults to https://api.bron.org)
+- `fetchFn`: A `fetch` replacement, for example one that goes through a proxy
 
 ## Authentication
 
 The SDK automatically handles JWT generation for API requests. You only need to provide your private JWK as the API key.
 
-## Error Handling
-
-All API methods return promises that should be handled:
+When the caller holds its credential elsewhere, pass `authorize` instead. It receives the request's method, path with query and serialized body, and its result is sent as the `Authorization` header; an empty result sends none, for routes that take no credential. The API-key signer, which needs Node.js, loads only for `apiKey` clients, and in a browser page or worker the SDK sends no `User-Agent` header.
 
 ```typescript
+const client = new BronClient({
+  authorize: async () => `Bearer ${await getToken()}`,
+  workspaceId: 'your-workspace-id',
+});
+```
+
+## Error Handling
+
+A failed request rejects with `BronApiError`. Its `status` is the HTTP status, `code` is the `error` field of the response body when the body is JSON, and `message` is `HTTP <status>: <body>`:
+
+```typescript
+import { BronApiError } from '@bronlabs/bron-sdk/utils/http';
+
 try {
   const accounts = await client.accounts.getAccounts();
   console.log('Accounts:', accounts);
 } catch (error) {
-  console.error('API error:', error);
+  if (error instanceof BronApiError && error.status === 404) {
+    console.log('Not found:', error.code);
+  } else {
+    throw error;
+  }
 }
 ```
 

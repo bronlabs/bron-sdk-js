@@ -55,6 +55,23 @@ describe("BronClient", () => {
       expect(client.intents).toBeDefined();
       expect(client.stakes).toBeDefined();
     });
+
+    it("should authorize requests with the authorize function instead of an API key", async () => {
+      const fetchSpy = vi.spyOn(global, "fetch").mockResolvedValue({
+        ok: true,
+        json: () => Promise.resolve({ accounts: [] }),
+      } as Response);
+      const tokenClient = new BronClient({ authorize: async () => "Bearer token-1", workspaceId: "ws-123" });
+
+      await tokenClient.accounts.getAccounts();
+
+      expect(fetchSpy).toHaveBeenCalledWith(
+        expect.stringContaining("/workspaces/ws-123/accounts"),
+        expect.objectContaining({ headers: expect.objectContaining({ Authorization: "Bearer token-1" }) }),
+      );
+
+      fetchSpy.mockRestore();
+    });
   });
 
   describe("accounts API", () => {

@@ -8,7 +8,7 @@ import { StakeAPI } from "./api/stake.js";
 import { TransactionLimitsAPI } from "./api/transactionLimits.js";
 import { TransactionsAPI } from "./api/transactions.js";
 import { WorkspacesAPI } from "./api/workspaces.js";
-import { type FetchFunction, HttpClient } from "./utils/http.js";
+import { type AuthorizeFunction, type FetchFunction, HttpClient } from "./utils/http.js";
 
 export default class BronClient {
   public workspaceId: string;
@@ -26,16 +26,16 @@ export default class BronClient {
 
   constructor({
     apiKey,
+    authorize,
     workspaceId,
     baseUrl = "https://api.bron.org",
     fetchFn,
-  }: {
-    apiKey: string;
+  }: ({ apiKey: string; authorize?: never } | { authorize: AuthorizeFunction; apiKey?: never }) & {
     workspaceId: string;
     baseUrl?: string;
     fetchFn?: FetchFunction;
   }) {
-    const http = new HttpClient(baseUrl, apiKey, fetchFn);
+    const http = new HttpClient(baseUrl, apiKey, fetchFn, authorize);
     this.workspaceId = workspaceId;
 
     this.balances = new BalancesAPI(http, workspaceId);

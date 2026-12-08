@@ -1,5 +1,96 @@
-import { describe, expect, it } from "vitest";
-import { jsonStringify } from "../src/utils/http.js";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { type AuthorizeFunction, BronApiError, type FetchFunction, HttpClient, jsonStringify } from "../src/utils/http.js";
+
+const baseUrl = "https://api.example.com";
+
+const answer = (body: string | null, status = 200) => vi.fn<FetchFunction>().mockResolvedValue(new Response(body, { status }));
+
+const headersOf = (fetchFn: ReturnType<typeof answer>) => fetchFn.mock.calls[0][1]?.headers as Record<string, string>;
+
+describe("HttpClient", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("should send the authorize result as the Authorization header", async () => {
+    const fetchFn = answer('{"transactionId":"tx-1"}');
+    const authorize = vi.fn<AuthorizeFunction>().mockResolvedValue("Bearer token-1");
+    const http = new HttpClient(baseUrl, undefined, fetchFn, authorize);
+
+    const result = await http.request({ method: "POST", path: "/workspaces/w-1/transactions", query: { dryRun: true }, body: { amount: "1" } });
+
+    expect(result).toEqual({ transactionId: "tx-1" });
+    expect(authorize).toHaveBeenCalledWith({ method: "POST", path: "/workspaces/w-1/transactions?dryRun=true", body: '{"amount":"1"}' });
+    expect(fetchFn.mock.calls[0][0]).toBe(`${baseUrl}/workspaces/w-1/transactions?dryRun=true`);
+    expect(fetchFn.mock.calls[0][1]?.body).toBe('{"amount":"1"}');
+    expect(headersOf(fetchFn)).toMatchObject({ Authorization: "Bearer token-1", "Content-Type": "application/json" });
+  });
+
+  it("should send no Authorization header when authorize returns an empty value", async () => {
+    const fetchFn = answer("{}");
+
+    await new HttpClient(baseUrl, undefined, fetchFn, async () => "").request({ method: "POST", path: "/workspaces/w-1/challenges", body: { purpose: "x" } });
+
+    expect(headersOf(fetchFn)).not.toHaveProperty("Authorization");
+  });
+
+  it("should fail without an API key or an authorize function", async () => {
+    await expect(new HttpClient(baseUrl, undefined, answer("{}")).request({ method: "GET", path: "/workspaces/w-1" })).rejects.toThrow(
+      "HttpClient needs an API key or an authorize function",
+    );
+  });
+
+  it("should reject with BronApiError carrying the status and the error code", async () => {
+    const body = '{"error":"invalid-amount","message":"Amount is too small"}';
+    const http = new HttpClient(baseUrl, undefined, answer(body, 400), async () => "Bearer token-1");
+
+    const error = await http.request({ method: "GET", path: "/workspaces/w-1" }).catch((e: unknown) => e);
+
+    expect(error).toBeInstanceOf(BronApiError);
+    expect(error).toMatchObject({ status: 400, code: "invalid-amount", message: `HTTP 400: ${body}` });
+  });
+
+  it("should leave the code empty for a body that is not JSON", async () => {
+    const http = new HttpClient(baseUrl, undefined, answer("<html>Bad gateway</html>", 502), async () => "Bearer token-1");
+
+    const error = await http.request({ method: "GET", path: "/workspaces/w-1" }).catch((e: unknown) => e);
+
+    expect(error).toMatchObject({ status: 502, code: undefined, message: "HTTP 502: <html>Bad gateway</html>" });
+  });
+
+  it("should resolve an empty success to undefined", async () => {
+    const http = new HttpClient(baseUrl, undefined, answer(null, 204), async () => "Bearer token-1");
+
+    await expect(http.request({ method: "PUT", path: "/workspaces/w-1", body: { name: "w" } })).resolves.toBeUndefined();
+  });
+
+  it("should resolve a success with an empty body to undefined", async () => {
+    const fetchFn = vi.fn<FetchFunction>().mockResolvedValue(new Response("", { status: 200, headers: { "Content-Length": "0" } }));
+    const http = new HttpClient(baseUrl, undefined, fetchFn, async () => "Bearer token-1");
+
+    await expect(http.request({ method: "POST", path: "/workspaces/w-1/controllers-set-sessions/s-1/cancel-creation", body: {} })).resolves.toBeUndefined();
+  });
+
+  it("should forward the abort signal to fetch", async () => {
+    const fetchFn = answer("{}");
+    const controller = new AbortController();
+
+    await new HttpClient(baseUrl, undefined, fetchFn, async () => "Bearer token-1").request({ method: "GET", path: "/workspaces/w-1", signal: controller.signal });
+
+    expect(fetchFn.mock.calls[0][1]?.signal).toBe(controller.signal);
+  });
+
+  it("should send User-Agent only outside a browser", async () => {
+    const server = answer("{}");
+    await new HttpClient(baseUrl, undefined, server, async () => "Bearer token-1").request({ method: "GET", path: "/workspaces/w-1" });
+    expect(headersOf(server)["User-Agent"]).toMatch(/^Bron SDK JS\//);
+
+    vi.stubGlobal("document", {});
+    const browser = answer("{}");
+    await new HttpClient(baseUrl, undefined, browser, async () => "Bearer token-1").request({ method: "GET", path: "/workspaces/w-1" });
+    expect(headersOf(browser)).not.toHaveProperty("User-Agent");
+  });
+});
 
 describe("jsonStringify", () => {
   it("should stringify simple objects", () => {
