@@ -17,6 +17,8 @@ TypeScript SDK for the Bron API.
 npm install @bronlabs/bron-sdk
 ```
 
+Only the types, with no client and no dependencies: [`@bronlabs/bron-sdk-types`](types/README.md), released with every SDK version.
+
 ## Generate API Keys
 
 ```bash

@@ -47,7 +47,7 @@
   },
   "scripts": {
     "update-version": "node scripts/update-version.js",
-    "build": "pnpm run update-version && tsc",
+    "build": "pnpm run update-version && tsc && tsc -p types",
     "test": "vitest run",
     "lint": "biome check .",
     "lint-fix": "biome check --write .",

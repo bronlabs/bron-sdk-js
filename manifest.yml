@@ -12,7 +12,8 @@ build:
         pnpm install && \
         pnpm run build && \
         pnpm version {{ info.build-version }} --no-git-tag-version && \
-        (if test "{{ vars.no-push }}" != "true"; then npm pkg delete publishConfig.registry && pnpm publish --no-git-checks --registry "$NPM_RELEASES_REGISTRY"; fi)
+        (cd types && npm pkg set version={{ info.build-version }}) && \
+        (if test "{{ vars.no-push }}" != "true"; then npm pkg delete publishConfig.registry && pnpm publish --no-git-checks --registry "$NPM_RELEASES_REGISTRY" && cd types && npm pkg delete publishConfig.registry && pnpm publish --no-git-checks --registry "$NPM_RELEASES_REGISTRY"; fi)
 
 promote:
   - node:
@@ -20,5 +21,6 @@ promote:
         pnpm install &&
         pnpm run build &&
         pnpm version {{ info.build-version }} --no-git-tag-version &&
+        (cd types && npm pkg set version={{ info.build-version }}) &&
         HTTPS_PROXY="$NPM_PUBLISH_PROXY" HTTP_PROXY="$NPM_PUBLISH_PROXY"
-        script -qec "pnpm publish --no-git-checks" /dev/null
+        script -qec "pnpm publish --no-git-checks && pnpm -C types publish --no-git-checks" /dev/null

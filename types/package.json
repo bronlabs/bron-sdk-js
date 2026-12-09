@@ -1,0 +1,36 @@
+{
+  "name": "@bronlabs/bron-sdk-types",
+  "version": "0.0.0",
+  "description": "TypeScript types of the Bron API, without the client",
+  "keywords": [
+    "bron",
+    "api",
+    "types",
+    "typescript"
+  ],
+  "author": "Bron Labs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bronlabs/bron-js-sdk.git",
+    "directory": "types"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts"
+    }
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  }
+}
