@@ -11,7 +11,7 @@ import type { Transaction } from '@bronlabs/bron-sdk-types';
 import type { TransactionStatus } from '@bronlabs/bron-sdk-types/TransactionStatus';
 ```
 
-The package ships declarations only, so import it with `import type`. Every release carries the version of the `@bronlabs/bron-sdk` release built from the same commit.
+The package ships declarations only, so import it with `import type`. Each version is built from the same commit as the `@bronlabs/bron-sdk` release of that version.
 
 ## License
 
