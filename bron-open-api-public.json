@@ -34,11 +34,6 @@
             "$ref" : "#/components/schemas/AccountExtra",
             "description" : "Account extra data"
           },
-          "icon" : {
-            "description" : "Account icon: image path (e.g. 'accounts/logos/abc.png') or 'emoji:<utf8>' (e.g. 'emoji:🚀')",
-            "examples" : [ "emoji:🚀" ],
-            "type" : "string"
-          },
           "isTestnet" : {
             "description" : "Flag to indicate if the account is a testnet account",
             "type" : "boolean"
@@ -184,7 +179,7 @@
         "type" : "object"
       },
       "ActivityType" : {
-        "enum" : [ "login", "new-device-login", "failed-login", "failed-2fa", "guardian-declined", "approval-request-created", "approval-request-approved", "approval-request-cancelled", "new-address-book-record", "update-address-book-record", "delete-address-book-record", "workspace-creation", "workspace-settings-approval-update", "workspace-name-change", "workspace-tag-change", "tag-relinked", "tag-auto-relinked", "tag-deactivated", "only-address-book-withdrawals-settings-update", "transaction-approval-settings-update", "workspace-members-approval-update", "address-book-settings-approval-update", "transaction-limits-approval-settings-update", "member-creation", "member-update", "member-removal", "member-left", "service-member-creation", "service-member-deletion", "mcp-agent-creation", "mcp-agent-deletion", "service-member-ip-whitelist-update", "transaction-limit-creation", "transaction-limit-update", "account-creation", "passkey-creation", "passkey-deletion", "2fa-change", "email-change", "account-pins-reset", "shard-access-request-updated", "signing-share-requested", "signing-share-in-progress", "signing-share-cancelled", "signing-share-rejected", "signing-recovery-requested", "signing-recovery-in-progress", "signing-share-completed", "signing-recovery-cancelled", "signing-recovery-rejected", "signing-recovery-completed", "face-scan-enrolled", "face-scan-enrolment-removed", "face-scan-recovery-verified", "face-scan-recovery-failed", "shard-recovery-face-verified", "shard-recovery-face-failed", "signing-access-activated", "signing-access-revoked", "dapp-connected", "transaction-completed", "subscription-updated", "trial-prolongation-requested", "trial-prolongated", "ownership-takeover-request-created", "ownership-takeover-request-cancelled", "ownership-takeover-new-beneficiary-added", "ownership-takeover-beneficiary-left", "ownership-takeover-request-completed", "user-frozen", "user-unfrozen", "workspace-frozen", "workspace-unfrozen", "user-deletion-scheduled", "user-deletion-canceled" ],
+        "enum" : [ "login", "new-device-login", "failed-login", "failed-2fa", "guardian-declined", "approval-request-created", "approval-request-approved", "approval-request-cancelled", "new-address-book-record", "update-address-book-record", "delete-address-book-record", "restore-address-book-record", "workspace-creation", "workspace-settings-approval-update", "workspace-name-change", "workspace-tag-change", "tag-relinked", "tag-auto-relinked", "tag-deactivated", "only-address-book-withdrawals-settings-update", "transaction-approval-settings-update", "workspace-members-approval-update", "address-book-settings-approval-update", "transaction-limits-approval-settings-update", "member-creation", "member-update", "member-removal", "member-left", "service-member-creation", "service-member-deletion", "mcp-agent-creation", "mcp-agent-deletion", "service-member-ip-whitelist-update", "transaction-limit-creation", "transaction-limit-update", "account-creation", "passkey-creation", "passkey-deletion", "2fa-change", "email-change", "account-pins-reset", "shard-access-request-updated", "signing-share-requested", "signing-share-in-progress", "signing-share-cancelled", "signing-share-rejected", "signing-recovery-requested", "signing-recovery-in-progress", "signing-share-completed", "signing-recovery-cancelled", "signing-recovery-rejected", "signing-recovery-completed", "face-scan-enrolled", "face-scan-enrolment-removed", "face-scan-recovery-verified", "face-scan-recovery-failed", "shard-recovery-face-verified", "shard-recovery-face-failed", "signing-access-activated", "signing-access-revoked", "dapp-connected", "transaction-completed", "subscription-updated", "trial-prolongation-requested", "trial-prolongated", "ownership-takeover-request-created", "ownership-takeover-request-cancelled", "ownership-takeover-new-beneficiary-added", "ownership-takeover-beneficiary-left", "ownership-takeover-request-completed", "user-frozen", "user-unfrozen", "workspace-frozen", "workspace-unfrozen", "user-deletion-scheduled", "user-deletion-canceled" ],
         "type" : "string"
       },
       "Address" : {
@@ -294,6 +289,17 @@
             "examples" : [ "TKAduQVqNaTLyBzVvRrcctY6FFraowJ3Uc" ],
             "type" : "string"
           },
+          "archivedAt" : {
+            "description" : "Archived at timestamp",
+            "examples" : [ "1749646207296" ],
+            "format" : "date-time-millis",
+            "type" : "string"
+          },
+          "archivedBy" : {
+            "description" : "Archived by user id",
+            "examples" : [ "e191u51yxnykins6fahdizxy" ],
+            "type" : "string"
+          },
           "createdAt" : {
             "description" : "Created at timestamp",
             "examples" : [ "1749646207296" ],
@@ -313,10 +319,6 @@
           "externalId" : {
             "description" : "Address book entry external ID",
             "examples" : [ "ki50iq4iotxmuv1ihgw9q6u3" ],
-            "type" : "string"
-          },
-          "imageId" : {
-            "description" : "Workspace image ID (for tag type records)",
             "type" : "string"
           },
           "isFavorite" : {
@@ -410,7 +412,7 @@
         "type" : "object"
       },
       "AddressBookSortBy" : {
-        "enum" : [ "date-added", "type", "name" ],
+        "enum" : [ "date-added", "type", "name", "last-used", "usage-count" ],
         "type" : "string"
       },
       "AddressCreationParams" : {
@@ -1108,6 +1110,16 @@
             }, {
               "$ref" : "#/components/schemas/DefiParams"
             }, {
+              "$ref" : "#/components/schemas/HyperliquidCancelParams"
+            }, {
+              "$ref" : "#/components/schemas/HyperliquidOrderParams"
+            }, {
+              "$ref" : "#/components/schemas/HyperliquidSetAbstractionParams"
+            }, {
+              "$ref" : "#/components/schemas/HyperliquidUpdateIsolatedMarginParams"
+            }, {
+              "$ref" : "#/components/schemas/HyperliquidUpdateLeverageParams"
+            }, {
               "$ref" : "#/components/schemas/IntentsParams"
             }, {
               "$ref" : "#/components/schemas/IntentSolverSettlementParams"
@@ -1625,6 +1637,569 @@
         "enum" : [ "none", "sha256d", "keccak256", "blake2b256", "sha256", "sha512", "sha512_half", "sha512_256", "poseidon", "blake2b256-personal" ],
         "type" : "string"
       },
+      "HyperliquidAbstractionMode" : {
+        "enum" : [ "unified-account", "portfolio-margin", "dex-abstraction", "disabled", "default" ],
+        "type" : "string"
+      },
+      "HyperliquidCancelParams" : {
+        "properties" : {
+          "cloids" : {
+            "description" : "Client order ids of the orders to cancel",
+            "items" : {
+              "type" : "string"
+            },
+            "maxItems" : 20,
+            "type" : "array"
+          },
+          "orderIds" : {
+            "description" : "Ids of the orders to cancel",
+            "items" : {
+              "type" : "string"
+            },
+            "maxItems" : 20,
+            "type" : "array"
+          },
+          "orderTransactionId" : {
+            "description" : "Id of the single order to cancel. Rejected when it is the id of a transaction that placed several orders: pass orderIds instead",
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "HyperliquidFill" : {
+        "properties" : {
+          "closedPnl" : {
+            "description" : "Profit or loss realized by the fill, in USDC",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "fee" : {
+            "description" : "Fee charged for the fill, in USDC",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "filledAt" : {
+            "description" : "Fill time, epoch milliseconds",
+            "format" : "int64",
+            "type" : "string"
+          },
+          "id" : {
+            "description" : "Fill id",
+            "type" : "string"
+          },
+          "isBuy" : {
+            "description" : "true when the fill bought, false when it sold",
+            "type" : "boolean"
+          },
+          "orderId" : {
+            "description" : "Id of the order the fill belongs to",
+            "type" : "string"
+          },
+          "price" : {
+            "description" : "Fill price",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "size" : {
+            "description" : "Filled size in units of the market base asset",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "symbol" : {
+            "description" : "Perp market symbol",
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "HyperliquidFills" : {
+        "properties" : {
+          "fills" : {
+            "description" : "Fills, newest first",
+            "items" : {
+              "$ref" : "#/components/schemas/HyperliquidFill"
+            },
+            "type" : "array"
+          }
+        },
+        "type" : "object"
+      },
+      "HyperliquidOrder" : {
+        "properties" : {
+          "_embedded" : {
+            "$ref" : "#/components/schemas/HyperliquidOrderEmbedded",
+            "description" : "Opt-in extras"
+          },
+          "accountId" : {
+            "description" : "Account id",
+            "type" : "string"
+          },
+          "avgFillPrice" : {
+            "description" : "Average price of the fills",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "cloid" : {
+            "description" : "Client order id",
+            "type" : "string"
+          },
+          "createdAt" : {
+            "description" : "Creation time, epoch milliseconds",
+            "format" : "int64",
+            "type" : "string"
+          },
+          "failureDescription" : {
+            "description" : "Why the order was rejected, including the text returned by Hyperliquid",
+            "type" : "string"
+          },
+          "failureReason" : {
+            "description" : "Why the order failed, as a code",
+            "type" : "string"
+          },
+          "filledSize" : {
+            "description" : "Filled part of the order size",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "hyperliquidOrderId" : {
+            "description" : "Order id on Hyperliquid",
+            "format" : "int64",
+            "type" : "string"
+          },
+          "id" : {
+            "description" : "Order id",
+            "type" : "string"
+          },
+          "isBuy" : {
+            "description" : "true for a buy order, false for a sell order",
+            "type" : "boolean"
+          },
+          "isReduceOnly" : {
+            "description" : "true when the order may only reduce an open position",
+            "type" : "boolean"
+          },
+          "orderType" : {
+            "$ref" : "#/components/schemas/HyperliquidOrderType",
+            "description" : "market, limit, stop-market, stop-limit, take-profit-market or take-profit-limit. [See details](/enums/HyperliquidOrderType)"
+          },
+          "parentOrderId" : {
+            "description" : "For an attached take-profit or stop-loss: the order it is attached to",
+            "type" : "string"
+          },
+          "price" : {
+            "description" : "Limit price; for market-priced orders the worst accepted price",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "size" : {
+            "description" : "Order size in units of the market base asset",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "slippageTolerance" : {
+            "description" : "Slippage tolerance the order was placed with, as a fraction",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "source" : {
+            "$ref" : "#/components/schemas/HyperliquidOrderSource",
+            "description" : "bron for orders placed through Bron, external for orders placed elsewhere on the same address. [See details](/enums/HyperliquidOrderSource)"
+          },
+          "status" : {
+            "$ref" : "#/components/schemas/HyperliquidOrderStatus",
+            "description" : "created, signing, broadcasting, placed, partially-filled, filled, not-filled, cancelling, cancelled or failed. [See details](/enums/HyperliquidOrderStatus)"
+          },
+          "symbol" : {
+            "description" : "Perp market symbol",
+            "type" : "string"
+          },
+          "timeInForce" : {
+            "$ref" : "#/components/schemas/HyperliquidTimeInForce",
+            "description" : "gtc, ioc or alo. [See details](/enums/HyperliquidTimeInForce)"
+          },
+          "transactionId" : {
+            "description" : "Transaction that placed the order",
+            "type" : "string"
+          },
+          "triggerPrice" : {
+            "description" : "Activation price of a stop or take-profit order",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "updatedAt" : {
+            "description" : "Last update time, epoch milliseconds",
+            "format" : "int64",
+            "type" : "string"
+          },
+          "workspaceId" : {
+            "description" : "Workspace id",
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "HyperliquidOrderEmbedded" : {
+        "properties" : {
+          "transactionStatus" : {
+            "$ref" : "#/components/schemas/TransactionStatus",
+            "description" : "Status of the placing transaction while the order is not yet signed. [See details](/enums/TransactionStatus)"
+          }
+        },
+        "type" : "object"
+      },
+      "HyperliquidOrderItemParams" : {
+        "properties" : {
+          "cloid" : {
+            "description" : "Client order id: 0x followed by 32 lowercase hex characters, unique within the account. Generated when omitted",
+            "type" : "string"
+          },
+          "isBuy" : {
+            "description" : "true to buy (long), false to sell (short)",
+            "type" : "boolean"
+          },
+          "isReduceOnly" : {
+            "description" : "true when the order may only reduce an open position",
+            "type" : "boolean"
+          },
+          "limitPrice" : {
+            "description" : "Limit price. Required for limit, stop-limit and take-profit-limit orders",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "orderType" : {
+            "$ref" : "#/components/schemas/HyperliquidOrderType",
+            "description" : "market, limit, stop-market, stop-limit, take-profit-market or take-profit-limit. [See details](/enums/HyperliquidOrderType)"
+          },
+          "size" : {
+            "description" : "Order size in units of the market base asset",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "slippageTolerance" : {
+            "description" : "Largest accepted deviation from the market price for a market order, as a fraction: 0.01 is 1%. For stop-market and take-profit-market it only bounds the order value Bron checks: Hyperliquid executes them with its own fixed 10% tolerance",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "symbol" : {
+            "description" : "Perp market symbol as returned by the markets endpoint, for example BTC",
+            "type" : "string"
+          },
+          "timeInForce" : {
+            "$ref" : "#/components/schemas/HyperliquidTimeInForce",
+            "description" : "For limit orders: gtc (default), ioc or alo (post only). Ignored for the other order types. [See details](/enums/HyperliquidTimeInForce)"
+          },
+          "triggerPrice" : {
+            "description" : "Price at which a stop or take-profit order is activated. Required for the four trigger order types",
+            "format" : "decimal",
+            "type" : "string"
+          }
+        },
+        "required" : [ "symbol", "isBuy", "orderType", "size" ],
+        "type" : "object"
+      },
+      "HyperliquidOrderParams" : {
+        "properties" : {
+          "cloid" : {
+            "description" : "Client order id: 0x followed by 32 lowercase hex characters, unique within the account. Generated when omitted",
+            "type" : "string"
+          },
+          "isBuy" : {
+            "description" : "true to buy (long), false to sell (short)",
+            "type" : "boolean"
+          },
+          "isReduceOnly" : {
+            "description" : "true when the order may only reduce an open position",
+            "type" : "boolean"
+          },
+          "limitPrice" : {
+            "description" : "Limit price. Required for limit, stop-limit and take-profit-limit orders",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "modifyOrderId" : {
+            "description" : "Id of a resting limit order with no fills yet to replace with the limit order described by this request. The order keeps its id and cloid; market and side cannot change. The replacement is post-only: Hyperliquid rejects it if it would execute immediately",
+            "type" : "string"
+          },
+          "orderType" : {
+            "$ref" : "#/components/schemas/HyperliquidOrderType",
+            "description" : "market, limit, stop-market, stop-limit, take-profit-market or take-profit-limit. [See details](/enums/HyperliquidOrderType)"
+          },
+          "orders" : {
+            "description" : "Several independent orders placed with one transaction and one signature. Cannot be combined with the single-order fields",
+            "items" : {
+              "$ref" : "#/components/schemas/HyperliquidOrderItemParams"
+            },
+            "maxItems" : 20,
+            "type" : "array"
+          },
+          "size" : {
+            "description" : "Order size in units of the market base asset",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "slippageTolerance" : {
+            "description" : "Largest accepted deviation from the market price for a market order, as a fraction: 0.01 is 1%. For stop-market and take-profit-market it only bounds the order value Bron checks: Hyperliquid executes them with its own fixed 10% tolerance",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "stopLoss" : {
+            "$ref" : "#/components/schemas/HyperliquidTriggerParams",
+            "description" : "Stop-loss order attached to this order, activated once it fills"
+          },
+          "symbol" : {
+            "description" : "Perp market symbol as returned by the markets endpoint, for example BTC",
+            "type" : "string"
+          },
+          "takeProfit" : {
+            "$ref" : "#/components/schemas/HyperliquidTriggerParams",
+            "description" : "Take-profit order attached to this order, activated once it fills"
+          },
+          "timeInForce" : {
+            "$ref" : "#/components/schemas/HyperliquidTimeInForce",
+            "description" : "For limit orders: gtc (default), ioc or alo (post only). Ignored for the other order types. [See details](/enums/HyperliquidTimeInForce)"
+          },
+          "triggerPrice" : {
+            "description" : "Price at which a stop or take-profit order is activated. Required for the four trigger order types",
+            "format" : "decimal",
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "HyperliquidOrderSource" : {
+        "enum" : [ "bron", "external" ],
+        "type" : "string"
+      },
+      "HyperliquidOrderStatus" : {
+        "enum" : [ "created", "signing", "broadcasting", "placed", "filled", "partially-filled", "not-filled", "cancelling", "cancelled", "failed" ],
+        "type" : "string"
+      },
+      "HyperliquidOrderType" : {
+        "enum" : [ "market", "limit", "stop-market", "stop-limit", "take-profit-market", "take-profit-limit" ],
+        "type" : "string"
+      },
+      "HyperliquidOrders" : {
+        "properties" : {
+          "orders" : {
+            "description" : "Orders, newest first",
+            "items" : {
+              "$ref" : "#/components/schemas/HyperliquidOrder"
+            },
+            "type" : "array"
+          }
+        },
+        "type" : "object"
+      },
+      "HyperliquidPosition" : {
+        "properties" : {
+          "accountId" : {
+            "description" : "Account id",
+            "type" : "string"
+          },
+          "closeReason" : {
+            "$ref" : "#/components/schemas/HyperliquidPositionCloseReason",
+            "description" : "closed or liquidated. [See details](/enums/HyperliquidPositionCloseReason)"
+          },
+          "closedAt" : {
+            "description" : "Close time, epoch milliseconds",
+            "format" : "int64",
+            "type" : "string"
+          },
+          "createdAt" : {
+            "description" : "Creation time, epoch milliseconds",
+            "format" : "int64",
+            "type" : "string"
+          },
+          "entryPrice" : {
+            "description" : "Average entry price",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "exitPrice" : {
+            "description" : "Average exit price",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "fees" : {
+            "description" : "Fees paid, in USDC",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "funding" : {
+            "description" : "Funding paid or received, in USDC",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "id" : {
+            "description" : "Position id",
+            "type" : "string"
+          },
+          "isCross" : {
+            "description" : "true for cross margin, false for isolated margin",
+            "type" : "boolean"
+          },
+          "isLong" : {
+            "description" : "true for a long position, false for a short one",
+            "type" : "boolean"
+          },
+          "leverage" : {
+            "description" : "Leverage of the position",
+            "format" : "int32",
+            "type" : "string"
+          },
+          "maxSize" : {
+            "description" : "Largest size the position reached",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "openedAt" : {
+            "description" : "Open time, epoch milliseconds",
+            "format" : "int64",
+            "type" : "string"
+          },
+          "realizedPnl" : {
+            "description" : "Realized profit or loss, in USDC",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "size" : {
+            "description" : "Current size in units of the market base asset",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "status" : {
+            "$ref" : "#/components/schemas/HyperliquidPositionStatus",
+            "description" : "open or closed. [See details](/enums/HyperliquidPositionStatus)"
+          },
+          "symbol" : {
+            "description" : "Perp market symbol",
+            "type" : "string"
+          },
+          "updatedAt" : {
+            "description" : "Last update time, epoch milliseconds",
+            "format" : "int64",
+            "type" : "string"
+          },
+          "workspaceId" : {
+            "description" : "Workspace id",
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "HyperliquidPositionCloseReason" : {
+        "enum" : [ "closed", "liquidated" ],
+        "type" : "string"
+      },
+      "HyperliquidPositionStatus" : {
+        "enum" : [ "open", "closed" ],
+        "type" : "string"
+      },
+      "HyperliquidPositions" : {
+        "properties" : {
+          "positions" : {
+            "description" : "Closed positions, most recently closed first",
+            "items" : {
+              "$ref" : "#/components/schemas/HyperliquidPosition"
+            },
+            "type" : "array"
+          }
+        },
+        "type" : "object"
+      },
+      "HyperliquidSetAbstractionParams" : {
+        "properties" : {
+          "abstraction" : {
+            "$ref" : "#/components/schemas/HyperliquidAbstractionMode",
+            "description" : "Target account mode. Currently only unified-account and portfolio-margin can be set. [See details](/enums/HyperliquidAbstractionMode)"
+          }
+        },
+        "required" : [ "abstraction" ],
+        "type" : "object"
+      },
+      "HyperliquidTimeInForce" : {
+        "enum" : [ "gtc", "ioc", "alo" ],
+        "type" : "string"
+      },
+      "HyperliquidTradingStatus" : {
+        "properties" : {
+          "abstractionMode" : {
+            "$ref" : "#/components/schemas/HyperliquidAbstractionMode",
+            "description" : "Account mode on Hyperliquid. [See details](/enums/HyperliquidAbstractionMode)"
+          },
+          "isTradingEnabled" : {
+            "description" : "true when the account can place Hyperliquid orders",
+            "type" : "boolean"
+          },
+          "portfolioMarginEligible" : {
+            "description" : "true when the account can switch to Hyperliquid portfolio margin",
+            "type" : "boolean"
+          },
+          "portfolioMarginIneligibleReason" : {
+            "description" : "Why portfolio margin cannot be enabled, when portfolioMarginEligible is false",
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "HyperliquidTriggerParams" : {
+        "properties" : {
+          "cloid" : {
+            "description" : "Client order id of the attached order",
+            "type" : "string"
+          },
+          "limitPrice" : {
+            "description" : "Limit price of the attached order. A market order is sent on activation when omitted",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "triggerPrice" : {
+            "description" : "Price at which the attached order is activated",
+            "format" : "decimal",
+            "type" : "string"
+          }
+        },
+        "required" : [ "triggerPrice" ],
+        "type" : "object"
+      },
+      "HyperliquidUpdateIsolatedMarginParams" : {
+        "properties" : {
+          "amount" : {
+            "description" : "Margin amount in USDC",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "isAdd" : {
+            "description" : "true to add margin to the position, false to remove it",
+            "type" : "boolean"
+          },
+          "symbol" : {
+            "description" : "Perp market symbol of the isolated position",
+            "type" : "string"
+          }
+        },
+        "required" : [ "symbol", "amount", "isAdd" ],
+        "type" : "object"
+      },
+      "HyperliquidUpdateLeverageParams" : {
+        "properties" : {
+          "isCross" : {
+            "description" : "true for cross margin, false for isolated margin",
+            "type" : "boolean"
+          },
+          "leverage" : {
+            "description" : "New leverage, from 1 to the market maximum",
+            "format" : "int32",
+            "type" : "string"
+          },
+          "symbol" : {
+            "description" : "Perp market symbol",
+            "type" : "string"
+          }
+        },
+        "required" : [ "symbol", "leverage", "isCross" ],
+        "type" : "object"
+      },
       "Identity" : {
         "properties" : {
           "createdAt" : {
@@ -1786,6 +2361,11 @@
           "symbol" : {
             "description" : "Ticker of the asset. Note: it can be changed by the issuer at any time",
             "examples" : [ "USDT" ],
+            "type" : "string"
+          },
+          "symbolId" : {
+            "description" : "ID of the symbol that represents this asset. The same token on different networks shares one symbol",
+            "examples" : [ "s08" ],
             "type" : "string"
           }
         },
@@ -2029,6 +2609,10 @@
           "toFirstTimeRecipients" : {
             "description" : "Apply to the first transfer to a destination outside the workspace that has no completed transfer yet: an external address, a Bron tag or an Address Book record (a bank record counts as new again after its details change). On a multiple-transactions limit these transfers form the accumulated volume",
             "type" : "boolean"
+          },
+          "toHighRiskRecipients" : {
+            "description" : "Apply to transfers to addresses that a Hypernative risk check made in this workspace flagged as high risk",
+            "type" : "boolean"
           }
         },
         "type" : "object"
@@ -2195,7 +2779,7 @@
             "type" : "string"
           }
         },
-        "required" : [ "assetId" ],
+        "required" : [ "assetId", "toAddress" ],
         "title" : "NFT Allowance",
         "type" : "object"
       },
@@ -2328,6 +2912,133 @@
           }
         },
         "required" : [ "accept" ],
+        "type" : "object"
+      },
+      "PerpMarket" : {
+        "properties" : {
+          "isDelisted" : {
+            "description" : "true when the market accepts reduce-only orders only",
+            "type" : "boolean"
+          },
+          "isListed" : {
+            "description" : "true when the market is offered in Bron apps",
+            "type" : "boolean"
+          },
+          "maxLeverage" : {
+            "description" : "Largest leverage of the market",
+            "format" : "int32",
+            "type" : "string"
+          },
+          "midPrice" : {
+            "description" : "Current mid price",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "onlyIsolated" : {
+            "description" : "true when the market supports isolated margin only",
+            "type" : "boolean"
+          },
+          "symbol" : {
+            "description" : "Market symbol, used in order params",
+            "type" : "string"
+          },
+          "symbolId" : {
+            "description" : "Bron symbol id of the base asset",
+            "type" : "string"
+          },
+          "szDecimals" : {
+            "description" : "Number of decimal places allowed in an order size",
+            "format" : "int32",
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "PerpMarkets" : {
+        "properties" : {
+          "markets" : {
+            "description" : "Perp markets",
+            "items" : {
+              "$ref" : "#/components/schemas/PerpMarket"
+            },
+            "type" : "array"
+          }
+        },
+        "type" : "object"
+      },
+      "PerpPosition" : {
+        "properties" : {
+          "entryPrice" : {
+            "description" : "Average entry price",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "isCross" : {
+            "description" : "true for cross margin, false for isolated margin",
+            "type" : "boolean"
+          },
+          "leverage" : {
+            "description" : "Leverage of the position",
+            "format" : "int32",
+            "type" : "string"
+          },
+          "liquidationPrice" : {
+            "description" : "Estimated liquidation price",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "marginUsed" : {
+            "description" : "Margin used by the position, in USDC",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "positionValue" : {
+            "description" : "Position value, in USDC",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "size" : {
+            "description" : "Signed size: positive for long, negative for short",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "symbol" : {
+            "description" : "Perp market symbol",
+            "type" : "string"
+          },
+          "unrealizedPnl" : {
+            "description" : "Unrealized profit or loss, in USDC",
+            "format" : "decimal",
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "PerpPositions" : {
+        "properties" : {
+          "accountValue" : {
+            "description" : "Account equity, in USDC",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "positions" : {
+            "description" : "Open positions",
+            "items" : {
+              "$ref" : "#/components/schemas/PerpPosition"
+            },
+            "type" : "array"
+          },
+          "totalMarginUsed" : {
+            "description" : "Margin used by open positions, in USDC",
+            "format" : "decimal",
+            "type" : "string"
+          },
+          "withdrawable" : {
+            "description" : "Amount free to withdraw, in USDC",
+            "format" : "decimal",
+            "type" : "string"
+          }
+        },
         "type" : "object"
       },
       "Pool" : {
@@ -3246,6 +3957,14 @@
             }, {
               "$ref" : "#/components/schemas/FiatOutParams"
             }, {
+              "$ref" : "#/components/schemas/HyperliquidCancelParams"
+            }, {
+              "$ref" : "#/components/schemas/HyperliquidOrderParams"
+            }, {
+              "$ref" : "#/components/schemas/HyperliquidUpdateIsolatedMarginParams"
+            }, {
+              "$ref" : "#/components/schemas/HyperliquidUpdateLeverageParams"
+            }, {
               "$ref" : "#/components/schemas/IntentsParams"
             }, {
               "$ref" : "#/components/schemas/RawTransactionParams"
@@ -3553,10 +4272,6 @@
             "examples" : [ "TSz8S8sfhWbaDKVH5bVM1U2rekX3Gr2zxY" ],
             "type" : "string"
           },
-          "fromWorkspaceIcon" : {
-            "description" : "Image ID of the sender workspace (resolved at send time)",
-            "type" : "string"
-          },
           "fromWorkspaceName" : {
             "description" : "Name of the sender workspace (resolved at send time)",
             "format" : "external-text",
@@ -3601,10 +4316,6 @@
           "toAddress" : {
             "description" : "The address where the funds should be transferred",
             "examples" : [ "tb1qaprk5xy6t0m8yjdlnxscxqn9ek23uaej09eeax" ],
-            "type" : "string"
-          },
-          "toWorkspaceIcon" : {
-            "description" : "Image ID of the destination workspace (resolved at send time)",
             "type" : "string"
           },
           "toWorkspaceName" : {
@@ -3710,7 +4421,7 @@
         "type" : "string"
       },
       "TransactionType" : {
-        "enum" : [ "deposit", "withdrawal", "multi-withdrawal", "negative-deposit", "auto-withdrawal", "allowance", "defi", "defi-message", "address-activation", "address-creation", "stake-delegation", "stake-undelegation", "stake-claim", "stake-withdrawal", "stake-take-reward", "stake-earn-reward", "swap-lifi", "intents", "intent-solver-settlement", "loyalty-lock", "loyalty-unlock", "loyalty-collect-rewards", "canton-reward", "reward", "nft-deposit", "nft-withdrawal", "nft-allowance", "fiat-out", "fiat-in", "bridge", "earn-buy", "earn-sell", "power-bank-crypto-top-up", "power-bank-card-top-up", "power-bank-usage" ],
+        "enum" : [ "deposit", "withdrawal", "multi-withdrawal", "negative-deposit", "auto-withdrawal", "allowance", "defi", "defi-message", "address-activation", "address-creation", "stake-delegation", "stake-undelegation", "stake-claim", "stake-withdrawal", "stake-take-reward", "stake-earn-reward", "swap-lifi", "intents", "intent-solver-settlement", "loyalty-lock", "loyalty-unlock", "loyalty-collect-rewards", "canton-reward", "reward", "nft-deposit", "nft-withdrawal", "nft-allowance", "hyperliquid-order", "hyperliquid-cancel", "hyperliquid-update-leverage", "hyperliquid-update-isolated-margin", "fiat-out", "fiat-in", "bridge", "earn-buy", "earn-sell", "power-bank-crypto-top-up", "power-bank-card-top-up", "power-bank-usage" ],
         "type" : "string"
       },
       "Transactions" : {
@@ -3735,7 +4446,7 @@
       "User" : {
         "properties" : {
           "allowedIps" : {
-            "description" : "IPs allowed to sign in",
+            "description" : "IPs allowed to sign in: IPv4 or IPv6 addresses and CIDR ranges (IPv4 /24 to /32, IPv6 /56 to /128)",
             "items" : {
               "type" : "string"
             },
@@ -3765,11 +4476,6 @@
       },
       "UserProfile" : {
         "properties" : {
-          "icon" : {
-            "description" : "User icon: image path (e.g. 'users/logos/abc.png') or 'emoji:<utf8>' (e.g. 'emoji:🚀')",
-            "examples" : [ "emoji:🚀" ],
-            "type" : "string"
-          },
           "name" : {
             "examples" : [ "Bron Developer" ],
             "format" : "external-text",
@@ -3847,7 +4553,7 @@
             "type" : "boolean"
           },
           "memo" : {
-            "description" : "Memo for the transaction",
+            "description" : "Memo for the transaction, surrounding whitespace ignored. With toAddressBookRecordId: a record without a saved memo accepts any memo; for a record with a saved memo, omit the field to use it, and a different memo is sent to the record's address as a typed address with that memo, no longer linked to the record (refused where only address book withdrawals are allowed). With toAddress, a saved memo is never added: send the memo explicitly",
             "type" : "string"
           },
           "networkFees" : {
@@ -3895,11 +4601,6 @@
       },
       "Workspace" : {
         "properties" : {
-          "icon" : {
-            "description" : "Workspace icon: image path (e.g. 'workspaces/logos/abc.png') or 'emoji:<utf8>' (e.g. 'emoji:🚀')",
-            "examples" : [ "emoji:🚀" ],
-            "type" : "string"
-          },
           "name" : {
             "description" : "Workspace name",
             "examples" : [ "Bron Workspace" ],
@@ -4662,7 +5363,7 @@
     },
     "/dictionary/intent-pairs/{fromAssetId}/{toAssetId}/quote" : {
       "get" : {
-        "description" : "Returns an indicative price for a swap of the pair without creating an on-chain order, for the amount given as `fromAmount` or `toAmount`. No authentication is required for this endpoint. Pass the fee your order will carry as `broadcasterFeePercent`: `minPrice` and `minToAmount` leave room for it, for the solver fee and for the settlement network fee, so `minPrice` can be passed on-chain as is.\n\nWithout `broadcasterFeePercent` no broadcaster fee is assumed. Amounts too small to cover the settlement network fee are still quoted, with the fee share capped at 30% of the order value: such an order is unlikely to be filled. In `toAmount` mode `minToAmount` is capped at `toAmount` and `minPrice` bounds the amount spent. The floor assumes the default price tolerance.\n\nAnswers 404 `pair-not-available` when the pair is not tradable through Intents.\n\n",
+        "description" : "Returns an indicative price for a swap of the pair without creating an on-chain order, for the amount given as `fromAmount` or `toAmount`. No authentication is required for this endpoint. Pass the fee your order will carry as `broadcasterFeePercent`: `minPrice` and `minToAmount` leave room for it, for the solver fee and for the settlement network fee, so `minPrice` can be passed on-chain as is.\n\nWithout `broadcasterFeePercent` no broadcaster fee is assumed. Amounts too small to cover the settlement network fee are still quoted, with the fee share capped at 30% of the order value (up to 50% on some settlement networks): such an order is unlikely to be filled. In `toAmount` mode `minToAmount` is capped at `toAmount` and `minPrice` bounds the amount spent. The floor assumes the default price tolerance.\n\nAnswers 404 `pair-not-available` when the pair is not tradable through Intents.\n\n",
         "parameters" : [ {
           "description" : "Amount of the from-asset. Exactly one of `fromAmount` or `toAmount` must be specified.",
           "example" : [ "120.015" ],
@@ -7052,6 +7753,669 @@
         },
         "summary" : "Canton Ledger API passthrough",
         "tags" : [ "canton" ]
+      }
+    },
+    "/workspaces/{workspaceId}/hyperliquid/fills" : {
+      "get" : {
+        "description" : "Executions of the account, newest first. Page with `before`, passing the id of the last fill of the previous page.\n\n<sup>API Key permissions: View only, Transaction Operator, Full Access</sup>",
+        "parameters" : [ {
+          "description" : "Account id",
+          "in" : "query",
+          "name" : "accountId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Only the fills of this order",
+          "in" : "query",
+          "name" : "orderId",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Page size, 100 by default",
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "format" : "int32",
+            "type" : "string"
+          }
+        }, {
+          "description" : "Fill id to continue after: returns the fills older than it",
+          "in" : "query",
+          "name" : "before",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "workspaceId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HyperliquidFills"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "bad-request" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "403" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "forbidden" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Forbidden"
+          },
+          "409" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "conflict" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Conflict"
+          }
+        },
+        "summary" : "Get Hyperliquid Fills",
+        "tags" : [ "hyperliquid" ]
+      }
+    },
+    "/workspaces/{workspaceId}/hyperliquid/markets" : {
+      "get" : {
+        "description" : "Perp markets available for trading, with size precision, maximum leverage and the current mid price.\n\n<sup>API Key permissions: View only, Transaction Operator, Full Access</sup>",
+        "parameters" : [ {
+          "description" : "Account the caller trades from. Required for an API key restricted to selected accounts",
+          "in" : "query",
+          "name" : "accountId",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Only this market",
+          "in" : "query",
+          "name" : "symbol",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "workspaceId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PerpMarkets"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "bad-request" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "403" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "forbidden" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Forbidden"
+          },
+          "409" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "conflict" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Conflict"
+          }
+        },
+        "summary" : "Get Hyperliquid Markets",
+        "tags" : [ "hyperliquid" ]
+      }
+    },
+    "/workspaces/{workspaceId}/hyperliquid/orders" : {
+      "get" : {
+        "description" : "Orders of the account: every open order plus the most recent finished ones. A `hyperliquid-order` transaction creates one order per leg; filter by `transactionId` to read their results, or by `cloid` to find one order by its client order id.\n\n<sup>API Key permissions: View only, Transaction Operator, Full Access</sup>",
+        "parameters" : [ {
+          "description" : "Account id",
+          "in" : "query",
+          "name" : "accountId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Only the orders placed by this transaction. A modified order stays with the transaction that placed it",
+          "in" : "query",
+          "name" : "transactionId",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Only the order with this client order id",
+          "in" : "query",
+          "name" : "cloid",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Number of orders to return, 50 by default. Without transactionId or cloid it limits finished orders only, open orders are returned in full",
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "format" : "int32",
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "workspaceId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HyperliquidOrders"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "bad-request" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "403" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "forbidden" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Forbidden"
+          },
+          "409" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "conflict" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Conflict"
+          }
+        },
+        "summary" : "Get Hyperliquid Orders",
+        "tags" : [ "hyperliquid" ]
+      }
+    },
+    "/workspaces/{workspaceId}/hyperliquid/position-history" : {
+      "get" : {
+        "description" : "Closed positions with realized profit and loss, fees and funding. Page with `before`, passing the id of the last position of the previous page.\n\n<sup>API Key permissions: View only, Transaction Operator, Full Access</sup>",
+        "parameters" : [ {
+          "description" : "Account id",
+          "in" : "query",
+          "name" : "accountId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Page size, 50 by default",
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "format" : "int32",
+            "type" : "string"
+          }
+        }, {
+          "description" : "Position id to continue after: returns the positions closed before it",
+          "in" : "query",
+          "name" : "before",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "workspaceId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HyperliquidPositions"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "bad-request" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "403" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "forbidden" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Forbidden"
+          },
+          "409" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "conflict" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Conflict"
+          }
+        },
+        "summary" : "Get Hyperliquid Position History",
+        "tags" : [ "hyperliquid" ]
+      }
+    },
+    "/workspaces/{workspaceId}/hyperliquid/positions" : {
+      "get" : {
+        "description" : "Open perp positions and the margin summary of the account.\n\n<sup>API Key permissions: View only, Transaction Operator, Full Access</sup>",
+        "parameters" : [ {
+          "description" : "Account id",
+          "in" : "query",
+          "name" : "accountId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "workspaceId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PerpPositions"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "bad-request" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "403" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "forbidden" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Forbidden"
+          },
+          "409" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "conflict" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Conflict"
+          }
+        },
+        "summary" : "Get Hyperliquid Positions",
+        "tags" : [ "hyperliquid" ]
+      }
+    },
+    "/workspaces/{workspaceId}/hyperliquid/trading-status" : {
+      "get" : {
+        "description" : "Whether the account is ready to place Hyperliquid orders. Trading is enabled once, in the Bron app.\n\n<sup>API Key permissions: View only, Transaction Operator, Full Access</sup>",
+        "parameters" : [ {
+          "description" : "Account id",
+          "in" : "query",
+          "name" : "accountId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "workspaceId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HyperliquidTradingStatus"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "bad-request" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "403" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "forbidden" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Forbidden"
+          },
+          "409" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "properties" : {
+                    "error" : {
+                      "description" : "The machine-readable error code",
+                      "examples" : [ "conflict" ],
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "description" : "A human-readable message providing more details about the error",
+                      "type" : "string"
+                    }
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "Conflict"
+          }
+        },
+        "summary" : "Get Hyperliquid Trading Status",
+        "tags" : [ "hyperliquid" ]
       }
     },
     "/workspaces/{workspaceId}/intents" : {
@@ -9823,13 +11187,15 @@
     "url" : "https://api.bron.org"
   } ],
   "tags" : [ {
-    "name" : "stake"
-  }, {
     "name" : "intents"
   }, {
-    "name" : "balances"
-  }, {
     "name" : "addresses"
+  }, {
+    "name" : "transactions"
+  }, {
+    "name" : "stake"
+  }, {
+    "name" : "balances"
   }, {
     "name" : "assets"
   }, {
@@ -9843,6 +11209,6 @@
   }, {
     "name" : "accounts"
   }, {
-    "name" : "transactions"
+    "name" : "hyperliquid"
   } ]
 }

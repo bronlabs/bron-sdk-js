@@ -7,6 +7,6 @@ export interface NFTAllowanceParams {
   assetId: string;
   feeLevel?: FeeLevel;
   networkFees?: RequestedNetworkFees;
-  toAddress?: string;
+  toAddress: string;
   tokenId?: string;
 }

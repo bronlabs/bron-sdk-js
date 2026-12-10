@@ -18,7 +18,6 @@ export interface TransactionExtra {
   fiatRamp?: FiatRampExtra;
   fromAccountId?: string;
   fromAddress?: string;
-  fromWorkspaceIcon?: string;
   fromWorkspaceName?: string;
   fromWorkspaceTag?: string;
   loan?: LoanExtra;
@@ -29,7 +28,6 @@ export interface TransactionExtra {
   signingRequestId?: string;
   toAccountId?: string;
   toAddress?: string;
-  toWorkspaceIcon?: string;
   toWorkspaceName?: string;
   toWorkspaceTag?: string;
   withdrawTransactionId?: string;

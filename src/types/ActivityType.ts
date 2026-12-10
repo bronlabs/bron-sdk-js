@@ -10,6 +10,7 @@ export type ActivityType =
   | "new-address-book-record"
   | "update-address-book-record"
   | "delete-address-book-record"
+  | "restore-address-book-record"
   | "workspace-creation"
   | "workspace-settings-approval-update"
   | "workspace-name-change"

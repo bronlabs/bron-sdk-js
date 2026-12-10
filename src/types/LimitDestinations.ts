@@ -5,4 +5,5 @@ export interface LimitDestinations {
   toAddressBook?: boolean;
   toExternalAddresses?: boolean;
   toFirstTimeRecipients?: boolean;
+  toHighRiskRecipients?: boolean;
 }

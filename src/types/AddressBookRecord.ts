@@ -5,11 +5,12 @@ export interface AddressBookRecord {
   accountIds?: string[];
   activatedAt?: string;
   address?: string;
+  archivedAt?: string;
+  archivedBy?: string;
   createdAt: string;
   createdBy?: string;
   email?: string;
   externalId: string;
-  imageId?: string;
   isFavorite?: boolean;
   labels?: string[];
   lastUsedAt?: string;

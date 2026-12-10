@@ -5,4 +5,5 @@ export interface IntentPairAsset {
   name?: string;
   networkId: string;
   symbol: string;
+  symbolId?: string;
 }
