@@ -12,9 +12,9 @@ build:
         pnpm install && \
         pnpm run build && \
         pnpm version {{ info.build-version }} --no-git-tag-version && \
-        (cd types && npm pkg set version={{ info.build-version }}) && \
+        (cd types && pnpm pkg set version={{ info.build-version }}) && \
         publish() { pnpm view "$1@{{ info.build-version }}" version --registry "$NPM_RELEASES_REGISTRY" | grep -q . || pnpm -C "$2" publish --no-git-checks --registry "$NPM_RELEASES_REGISTRY"; } && \
-        (if test "{{ vars.no-push }}" != "true"; then npm pkg delete publishConfig.registry && (cd types && npm pkg delete publishConfig.registry) && publish @bronlabs/bron-sdk . && publish @bronlabs/bron-sdk-types types; fi)
+        (if test "{{ vars.no-push }}" != "true"; then pnpm pkg delete publishConfig.registry && (cd types && pnpm pkg delete publishConfig.registry) && publish @bronlabs/bron-sdk . && publish @bronlabs/bron-sdk-types types; fi)
 
 promote:
   - node:
@@ -22,6 +22,6 @@ promote:
         pnpm install &&
         pnpm run build &&
         pnpm version {{ info.build-version }} --no-git-tag-version &&
-        (cd types && npm pkg set version={{ info.build-version }}) &&
+        (cd types && pnpm pkg set version={{ info.build-version }}) &&
         HTTPS_PROXY="$NPM_PUBLISH_PROXY" HTTP_PROXY="$NPM_PUBLISH_PROXY"
-        script -qec 'publish() { pnpm view "$1@{{ info.build-version }}" version --registry https://registry.npmjs.org/ | grep -q . || pnpm -C "$2" publish --no-git-checks; }; publish @bronlabs/bron-sdk . && publish @bronlabs/bron-sdk-types types' /dev/null
+        sh -c 'stage() { pnpm view "$1@{{ info.build-version }}" version --registry https://registry.npmjs.org/ | grep -q . || pnpm -C "$2" stage publish --no-git-checks; }; stage @bronlabs/bron-sdk . && stage @bronlabs/bron-sdk-types types'
