@@ -11,7 +11,6 @@ import type { Networks } from "../types/Networks.js";
 import type { NetworksQuery } from "../types/NetworksQuery.js";
 import type { PricesQuery } from "../types/PricesQuery.js";
 import type { Symbol } from "../types/Symbol.js";
-import type { SymbolByIDQuery } from "../types/SymbolByIDQuery.js";
 import type { SymbolMarketPrices } from "../types/SymbolMarketPrices.js";
 import type { Symbols } from "../types/Symbols.js";
 import type { SymbolsQuery } from "../types/SymbolsQuery.js";
@@ -87,11 +86,10 @@ export class AssetsAPI {
     });
   }
 
-  async getSymbolById(symbolId: string, query?: SymbolByIDQuery): Promise<Symbol> {
+  async getSymbolById(symbolId: string): Promise<Symbol> {
     return this.http.request<Symbol>({
       method: "GET",
       path: `/dictionary/symbols/${symbolId}`,
-      query,
     });
   }
 

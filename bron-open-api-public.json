@@ -73,7 +73,7 @@
         "type" : "string"
       },
       "AccountStatus" : {
-        "enum" : [ "active", "archived", "shard-generating", "error-on-generating" ],
+        "enum" : [ "active", "archived", "private-key-recovered", "shard-generating", "error-on-generating" ],
         "type" : "string"
       },
       "AccountType" : {
@@ -5918,46 +5918,6 @@
       "get" : {
         "description" : "Retrieves information about a single symbol by its ID\n\n<sup>API Key permissions: View only, Transaction Operator, Full Access</sup>",
         "parameters" : [ {
-          "description" : "Filter results to only include these specific symbol IDs",
-          "in" : "query",
-          "name" : "symbolIds",
-          "required" : false,
-          "schema" : {
-            "items" : {
-              "type" : "string"
-            },
-            "maxItems" : 10000,
-            "type" : "array"
-          }
-        }, {
-          "description" : "Filter results to only include symbols that are used by these specific asset IDs. Useful when you want to know which symbols are available for certain assets.",
-          "in" : "query",
-          "name" : "assetIds",
-          "required" : false,
-          "schema" : {
-            "items" : {
-              "type" : "string"
-            },
-            "maxItems" : 10000,
-            "type" : "array"
-          }
-        }, {
-          "in" : "query",
-          "name" : "limit",
-          "required" : false,
-          "schema" : {
-            "format" : "int64",
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "offset",
-          "required" : false,
-          "schema" : {
-            "format" : "int64",
-            "type" : "string"
-          }
-        }, {
           "in" : "path",
           "name" : "symbolId",
           "required" : true,

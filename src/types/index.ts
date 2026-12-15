@@ -178,7 +178,6 @@ export * from "./StockSession.js";
 export * from "./SwapParams.js";
 export * from "./SwapRoute.js";
 export * from "./Symbol.js";
-export * from "./SymbolByIDQuery.js";
 export * from "./SymbolMarketPrice.js";
 export * from "./SymbolMarketPrices.js";
 export * from "./Symbols.js";
